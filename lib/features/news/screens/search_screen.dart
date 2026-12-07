@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:newsapp/core/app_imports.dart';
 
-import 'package:newsapp/search_result_screen.dart';
+import 'package:newsapp/core/services/app_text.dart';
+import 'package:newsapp/core/routes/app_routes.dart';
 
-class MainSearchScreen extends StatelessWidget {
-   MainSearchScreen({super.key});
-  TextEditingController controller = TextEditingController();
+class SearchScreen extends StatelessWidget {
+  SearchScreen({super.key});
+  final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,10 +18,10 @@ class MainSearchScreen extends StatelessWidget {
               child: TextFormField(
                 controller: controller,
                 onFieldSubmitted: (value) {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => SearchResultScreen(query: value),
-                    ),
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.searchResults,
+                    arguments: value,
                   );
                 },
                 decoration: InputDecoration(
@@ -33,16 +34,16 @@ class MainSearchScreen extends StatelessWidget {
                     child: Icon(Icons.cancel),
                   ),
                   filled: true,
-                  fillColor: Color(0xffF0EFF0),
+                  fillColor: AppColors.inputFill,
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Color(0xffCCCCCC)),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                    borderSide: BorderSide(color: AppColors.inputOutline),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Color(0xff0088ff)),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                    borderSide: BorderSide(color: AppColors.focusBlue),
                   ),
-                  hintText: "search",
+                  hintText: appText(context, 'Search news', 'ابحث عن الأخبار'),
                 ),
               ),
             ),
@@ -51,7 +52,7 @@ class MainSearchScreen extends StatelessWidget {
               onPressed: () {
                 controller.clear();
               },
-              child: Text("Cancel"),
+              child: Text(appText(context, 'Cancel', 'إلغاء')),
             ),
           ],
         ),

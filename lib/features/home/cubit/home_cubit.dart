@@ -1,6 +1,5 @@
-import 'package:dio/dio.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newsapp/model/article_model.dart';
+import 'package:newsapp/core/app_imports.dart';
+import 'package:newsapp/features/news/data/models/article_model.dart';
 
 part 'home_state.dart';
 
